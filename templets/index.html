@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Menu
+{% endblock %}
+
+{% block content %}
+
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Fresh & Delicious Food</h1>
+
+        <p>
+            Enjoy freshly prepared meals made with premium ingredients.
+            Order your favorite dishes in just a few clicks.
+        </p>
+
+        <button class="hero-btn">
+        Explore Menu
+    </button>
+
+        <div class="hero-stats">
+
+            <div>
+                <h3>50+</h3>
+                <p>Dishes</p>
+            </div>
+
+            <div>
+                <h3>1000+</h3>
+                <p>Orders</p>
+            </div>
+
+            <div>
+                <h3>4.9★</h3>
+                <p>Rating</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="section-title" id="menu">
+    <span>OUR MENU</span>
+    <h2>Restaurant Menu</h2>
+    <p>Choose from our freshly prepared dishes made with quality ingredients.</p>
+</div>
+
+<div class="search-container">
+
+    <form method="GET" class="search-form">
+
+        <input
+            class="search-input"
+            type="text"
+            name="search"
+            placeholder="Search delicious food..."
+            value="{{ request.GET.search }}"
+        >
+
+        <button class="search-btn" type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+<div class="menu-container">
+{% csrf_token %}
+{% for food in foods %}
+
+<div class="food-card">
+
+    <img src="{{ food.Image.url }}" alt="{{ food.Item_name }}">
+
+    <div class="food-details">
+
+        <h2>{{ food.Item_name }}</h2>
+
+        <p>{{ food.Description }}</p>
+
+        <div class="card-footer">
+
+            <span class="price">
+                ₹{{ food.Price }}
+            </span>
+
+         <button
+    class="add-cart-btn"
+    onclick="addToCart('{{ food.id }}')"
+>
+    Add to Cart
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<h2>No Food Available</h2>
+
+{% endfor %}
+
+</div>
+{% endblock %}

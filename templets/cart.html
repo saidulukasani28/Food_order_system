@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+
+{% block title %}
+Cart
+{% endblock %}
+
+{% block content %}
+
+<h1>My Cart</h1>
+
+{% if cart_items %}
+
+<table class="cart-table" border="1" cellpadding="10">
+
+    <tr>
+        <th>Image</th>
+        <th>Food</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in cart_items %}
+
+    <tr>
+
+        <td>
+            <img src="{{ item.food.Image.url }}" width="80">
+        </td>
+
+        <td>{{ item.food.Item_name }}</td>
+
+        <td>₹{{ item.food.Price }}</td>
+
+        <td>
+
+            <a href="{% url 'update_cart' item.food.id %}?action=decrease">-</a>
+
+            {{ item.quantity }}
+
+            <a href="{% url 'update_cart' item.food.id %}?action=increase">+</a>
+
+        </td>
+
+        <td>₹{{ item.subtotal }}</td>
+
+        <td>
+
+            <a href="{% url 'remove_from_cart' item.food.id %}">
+                <button class="remove-btn">
+                    Remove
+                </button>
+            
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<h2>Total : ₹{{ total }}</h2>
+
+<a href="{% url 'place_order' %}">
+   <button class="checkout-btn">
+    Place Order
+    </button>
+</a>
+
+{% else %}
+
+<div class="empty">
+    <h2>Your Cart is Empty 🛒</h2>
+    <br>
+    <a class="primary-btn" href="{% url 'menu' %}">
+        Browse Menu
+    </a>
+</div>
+
+<a href="{% url 'menu' %}">
+    Continue Shopping
+</a>
+
+{% endif %}
+
+{% endblock %}
+    
+</body>
+</html>

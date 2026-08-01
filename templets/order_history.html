@@ -1,0 +1,84 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Order History
+{% endblock %}
+
+{% block content %}
+
+<h1>Order History</h1>
+
+{% if orders %}
+
+{% for order in orders %}
+
+<div class="order-card">
+
+    <h3>Order #{{ order.id }}</h3>
+
+    <p>
+        <strong>Name:</strong>
+        {{ order.coustomer_name }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ order.phone_number }}
+    </p>
+
+
+
+    <p>
+        <strong>Total:</strong>
+        ₹{{ order.total_ammount }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ order.order_date }}
+    </p>
+
+    <h4>Ordered Items</h4>
+
+    <table class="order-table">
+
+    <thead>
+        <tr>
+            <th>Food</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for item in order.items.all %}
+
+        <tr>
+
+            <td>{{ item.food.Item_name }}</td>
+
+            <td>{{ item.quantity }}</td>
+
+            <td>₹{{ item.unit_price }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<h2>No Orders Found.</h2>
+
+{% endif %}
+
+{% endblock %}

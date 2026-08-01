@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Restaurant{% endblock %}</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        <h2>Restaurant</h2>
+
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'cart' %}">Cart</a>
+        <a href="{% url 'order_history' %}">Orders</a>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <script>
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+        if (document.cookie && document.cookie !== '') {
+
+            const cookies = document.cookie.split(';');
+
+            for (let i = 0; i < cookies.length; i++) {
+
+                const cookie = cookies[i].trim();
+
+                if (cookie.startsWith(name + '=')) {
+
+                    cookieValue = decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
+
+                    break;
+                }
+            }
+        }
+
+        return cookieValue;
+    }
+
+    const csrftoken = getCookie('csrftoken');
+
+    function addToCart(foodId){
+
+    // alert("Sending request...");
+
+    fetch(`/cart/add/${foodId}/`, {
+
+        method: "POST",
+
+        headers: {
+            "X-CSRFToken": csrftoken
+        }
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        alert("Added");
+
+        console.log(data);
+
+    })
+
+    .catch(error => {
+
+        console.error(error);
+
+    });
+
+}
+
+    </script>
+
+</body>
+</html>
