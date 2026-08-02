@@ -831,3 +831,20 @@ footer{
 }
 
 }
+
+@media (max-width:768px){
+
+    .cart-table{
+
+        font-size:14px;
+
+    }
+
+    .cart-table th,
+    .cart-table td{
+
+        padding:8px;
+
+    }
+
+}
